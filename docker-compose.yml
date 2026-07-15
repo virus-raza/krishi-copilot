@@ -1,0 +1,3 @@
+# Docker is intentionally not wired for the foundation milestone.
+# Future milestones can add frontend, backend, database, cache, and storage services here.
+services: {}

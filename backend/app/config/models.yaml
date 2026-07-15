@@ -1,0 +1,128 @@
+models:
+  primary_llm:
+    provider: genailab
+    model: azure/genailab-maas-gpt-4.1
+    endpoint_env: GENAI_API_ENDPOINT
+    api_key_env: GENAI_API_KEY
+    purpose:
+      - reasoning
+      - structured_json
+      - rag_responses
+    temperature: 0.1
+    enabled: false
+  secondary_llm:
+    provider: genailab
+    model: genailab-maas-gpt-4o
+    endpoint_env: GENAI_API_ENDPOINT
+    api_key_env: GENAI_API_KEY
+    purpose:
+      - fast_followup
+      - conversational_fallback
+    temperature: 0.1
+    enabled: false
+  embeddings:
+    provider: genailab
+    model: azure/genailab-maas-text-embedding-3-large
+    endpoint_env: GENAI_API_ENDPOINT
+    api_key_env: GENAI_API_KEY
+    purpose:
+      - document_embeddings
+      - semantic_retrieval
+    enabled: false
+  speech:
+    provider: genailab
+    model: azure/genailab-maas-whisper
+    endpoint_env: GENAI_API_ENDPOINT
+    api_key_env: GENAI_API_KEY
+    purpose:
+      - speech_to_text
+      - language_detection
+    enabled: false
+  vision:
+    provider: genailab
+    preferred_model: genailab-maas-gpt-4o
+    fallback_model: azure/genailab-maas-gpt-4o-mini
+    endpoint_env: GENAI_API_ENDPOINT
+    api_key_env: GENAI_API_KEY
+    purpose:
+      - crop_understanding
+      - disease_detection
+      - symptom_extraction
+    output_contract: structured_json_only
+    enabled: false
+  cropnet:
+    provider: local_optional
+    model_family: cropnet
+    weights_env: CROPNET_WEIGHTS_PATH
+    labels_env: CROPNET_LABELS_PATH
+    runtime_env: LOCAL_VISION_RUNTIME
+    purpose:
+      - crop_disease_classification
+      - symptom_triage
+    enabled: false
+  rsgnet:
+    provider: local_optional
+    model_family: rsgnet
+    weights_env: RSGNET_WEIGHTS_PATH
+    labels_env: RSGNET_LABELS_PATH
+    runtime_env: LOCAL_VISION_RUNTIME
+    purpose:
+      - remote_sensing_crop_analysis
+      - stress_segmentation
+    enabled: false
+available_models:
+  llm:
+    - genailab-maas-gpt-35-turbo
+    - gemini-3-pro-preview
+    - azure/genailab-maas-gpt-4o-mini
+    - azure_ai/genailab-maas-DeepSeek-R1
+    - azure_ai/genailab-maas-Llama-3.3-70B-Instruct
+    - azure_ai/genailab-maas-Llama-4-Maverick-17B-128E-Instruct-FP8
+    - genailab-maas-gpt-4o
+    - azure_ai/genailab-maas-Phi-4-reasoning
+    - azure/genailab-maas-gpt-4.1-mini
+    - azure/genailab-maas-gpt-4.1-nano
+    - azure_ai/Llama-3.3-70B-Instruct_Mass
+    - azure/genailab-maas-gpt-4.1
+    - azure/genailab-maas-gpt-5-mini
+    - genailab-maas-DeepSeek-V3-0324
+    - gemini-2.5-flash
+    - gemini-2.0-flash-001
+    - gemini-2.5-pro
+    - gemini-2.5-flash-lite
+    - gemini-3-flash-preview
+  embeddings:
+    - azure/genailab-maas-text-embedding-3-large
+  speech:
+    - azure/genailab-maas-whisper
+  vision:
+    - genailab-maas-gpt-4o
+    - azure/genailab-maas-gpt-4o-mini
+    - azure_ai/genailab-maas-Llama-3.2-90B-Vision-Instruct
+    - azure_ai/genailab-maas-Phi-3.5-vision-instruct
+  local_vision:
+    - cropnet
+    - rsgnet
+  image_embeddings:
+    - clip-vit-base-patch32
+    - resnet50-global-pool
+    - cropnet-embedding-head
+retrieval:
+  vector_store: faiss
+  keyword_search: bm25
+  top_k: 5
+  chunk_size_tokens: 700
+  chunk_overlap_tokens: 80
+image_search:
+  status: not_enabled
+  recommended_provider: clip_or_domain_finetuned_vision_encoder
+  index_path_env: IMAGE_VECTOR_INDEX_PATH
+  embedding_model_env: IMAGE_EMBEDDING_MODEL
+  notes:
+    - Uploading an image is not the same as image similarity search.
+    - Image search requires embeddings for both query images and indexed reference images.
+    - Use CLIP, ResNet/EfficientNet feature extraction, or a validated CropNet/RSGNet embedding head.
+confidence:
+  high_threshold: 0.8
+  medium_threshold: 0.55
+  low_threshold: 0.35

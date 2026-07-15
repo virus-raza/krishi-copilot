@@ -1,0 +1,36 @@
+{
+  "documents": [
+    {
+      "metadata": {
+        "source_id": "sample-rice-yellowing",
+        "title": "Sample Rice Leaf Yellowing Advisory",
+        "source": "Krishi Copilot development sample",
+        "language": "en",
+        "crop": "rice",
+        "disease": null,
+        "region": "demo",
+        "category": "crop_health",
+        "topic": "leaf_yellowing",
+        "version": "development",
+        "confidence": 0.5
+      },
+      "content": "Rice leaf yellowing can be caused by nutrient deficiency, water stress, pest pressure, or disease. Farmers should check whether yellowing begins on older leaves, whether the field has standing water, and whether insects or spots are visible. Low confidence cases should be reviewed with a local agricultural officer before applying chemical treatment."
+    },
+    {
+      "metadata": {
+        "source_id": "sample-tomato-fungal-risk",
+        "title": "Sample Tomato Fungal Risk Note",
+        "source": "Krishi Copilot development sample",
+        "language": "en",
+        "crop": "tomato",
+        "disease": "fungal_risk",
+        "region": "demo",
+        "category": "crop_health",
+        "topic": "fungal_prevention",
+        "version": "development",
+        "confidence": 0.5
+      },
+      "content": "Tomato fungal risk increases when leaves remain wet, airflow is poor, and humidity is high. Farmers can reduce risk by removing heavily affected leaves, improving spacing, watering near the soil instead of the leaves, and seeking local advice when symptoms spread quickly."
+    }
+  ]
+}
